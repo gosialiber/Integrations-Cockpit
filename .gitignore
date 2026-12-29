@@ -3,7 +3,6 @@
 
 # Echte Exporte des ASD nie ins Repository (nur synthetische Testdaten in testdata/)
 *.xlsx
-!templates/*.xlsx
 !testdata/*.xlsx
 exports/
 echte-daten/
@@ -15,3 +14,4 @@ __pycache__/
 
 # Materialien der Challenge (Stadt Bern) – nicht veröffentlichen
 docs/
+templates/

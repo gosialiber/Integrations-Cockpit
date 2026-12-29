@@ -7,7 +7,7 @@ osascript -l JavaScript tools/generate.jxa.js        # im Terminal (macOS), schr
 tools/generator.html                                  # im Browser, lädt testdata.zip herunter
 ```
 
-- 11 Exporte `Testdaten_<Tabelle>.xlsx` – gleiche Spalten wie `templates/`
+- 11 Exporte `Testdaten_<Tabelle>.xlsx` – gleiche Spalten wie die echten Exporte (siehe `js/schema.js`)
 - `situationsanalyse/Situationsanalyse_<Dossier-Nr>.txt` – Freitext pro Haushalt nach Vorlage, mit Zemis-Nr. im Kopf
 - Stichtag: 21.11.2026, Seed 20261121, 160 Haushalte (~450 Personen)
 

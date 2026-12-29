@@ -66,7 +66,7 @@ open index.html          # macOS – oder index.html per Doppelklick im Browser 
 Dann Excel-Exporte in das Feld im Reiter **Daten** ziehen – oder die Beispieldateien aus [`testdata/`](testdata/)
 (alle 11 `Testdaten_*.xlsx` auf einmal) – oder «Testdaten laden» klicken.
 
-Erwartete Exporte (Spalten wie in [`templates/`](templates/)): Klient · Asylverfahrensstand · Asylgeschäftsdaten ·
+Erwartete Exporte (Spalten wie in [`js/schema.js`](js/schema.js)): Klient · Asylverfahrensstand · Asylgeschäftsdaten ·
 Dossierperson · Finanzielle Unterstützung · Unterbringung · Sprachstand · Integrationsförderung und Ausbildung ·
 Erwerb · ZEMIS Tätigkeit · Integrationszielerreichung. Optional als 12. Tabelle: `Situationsanalyse_Merkmale`
 (Ergebnis des KI-Schritts, siehe unten).
@@ -128,7 +128,6 @@ js/views/*.js           ein Reiter pro Datei
 js/tests.js, tests.html Regel-Tests
 lib/xlsx.full.min.js    SheetJS (Excel lesen und schreiben), lokal eingebunden
 tools/                  Testdaten-Generator, Test-Runner, KI-Schritt (extract.py)
-templates/              Spaltenvorlagen der Exporte (ohne echte Daten)
 assets/                 Bilder für dieses README
 ```
 
@@ -141,8 +140,8 @@ von der Festplatte. Bezeichner im Code auf Englisch, Kommentare auf Deutsch, dam
 - [`PROMPT.md`](PROMPT.md) – Auftrag, Vorgaben und Entscheide während des Hackathons
 - [`DEMO.md`](DEMO.md) – Ablauf und Sprechtext für das Demo-Video
 
-Die Materialien der Challenge (Aufgabe, Datenmodell, Vorlage Situationsanalyse) gehören der Stadt Bern und sind
-nicht im Repository.
+Die Materialien der Challenge (Aufgabe, Datenmodell, Spaltenvorlagen der Exporte, Vorlage Situationsanalyse) gehören
+der Stadt Bern und sind nicht im Repository.
 
 ## Stand und Grenzen
 
