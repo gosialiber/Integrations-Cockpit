@@ -98,11 +98,12 @@
     const { esc, $ } = C.util;
     const n = Object.keys(C.state.loaded).length;
     el.innerHTML = `
-      <h2>${t("loadTitle")}</h2>
+      ${C.util.hero(t("loadTitle"), "")}
       <div id="drop" class="drop" tabindex="0" role="button">
         <strong>${t("dropMain")}</strong> ${t("dropOr")}<br><span class="muted">${t("dropHint")}</span>
         <input id="file" type="file" accept=".xlsx,.xls" multiple hidden>
       </div>
+      ${C.generator && C.generator.generate ? `<div class="testrow"><span class="muted">${t("ck.noDataHint")}</span><button id="load-test" type="button" class="btn primary">${t("ck.loadTest")}</button></div>` : ""}
       <div class="bar">
         <span>${t("progress", { n: TABLES.filter((x) => !x.optional && C.state.loaded[x.id]).length, total: TABLES.filter((x) => !x.optional).length })}</span>
         ${busy ? `<span>${t("busy")}</span>` : ""}
@@ -119,6 +120,12 @@
     ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
     ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
     drop.addEventListener("drop", (e) => handleFiles(e.dataTransfer.files));
+    // Testdaten im Browser erzeugen (kein Netzwerk), dann ins Cockpit wechseln
+    const test = $("#load-test", el);
+    if (test) test.addEventListener("click", () => {
+      test.disabled = true; test.textContent = t("busy");
+      setTimeout(() => { C.views.cockpit.loadTestData(); location.hash = "#cockpit"; }, 20);
+    });
     const clear = $("#clear", el);
     if (clear) clear.addEventListener("click", () => { C.state.loaded = {}; C.state.unrecognised = []; C.state.done.clear(); C.state.source = null; previewId = null; C.render(); });
     el.querySelectorAll(".tcard[data-id]").forEach((c) => {

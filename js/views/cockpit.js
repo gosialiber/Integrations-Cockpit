@@ -52,7 +52,7 @@
   function kindLight(x) {
     if (x.kind === "red") return C.charts.light("red", t("s.risk"));
     if (x.kind === "report") return C.charts.light("green", t("ck.kind.report"));
-    return `<span class="light warn"><i aria-hidden="true">!</i>${esc(t("q.label"))}</span>`;
+    return C.charts.light("warn", t("q.label"));
   }
 
   function kpiTiles(k) {
@@ -86,6 +86,27 @@
       <h3>${t("ck.call.title")}</h3>
       ${list.length ? `<ol class="calls">${rows}</ol>${more}` : `<p class="muted">${t("ck.call.empty")}</p>`}
     </section>`;
+  }
+
+  // ---------- Karten pro Ziel: Anzahl pro Status (gleiche Zeilen wie die Matrix) ----------
+  const CARD_STATES = [["reached", "green"], ["late", "red"], ["open", "yellow"], ["risk", "red"], ["missed", "red"]];
+  function goalCards(rows) {
+    const card = (no) => {
+      // Ziel 3 gilt pro Haushalt: jeden Haushalt nur einmal zählen. Nicht anwendbare Ziele zählen nicht.
+      const seen = new Set();
+      const gs = rows.filter((r) => r["g" + no] && r["g" + no].applicable !== false)
+        .filter((r) => no !== 3 || (!seen.has(r.h.dossierNo) && seen.add(r.h.dossierNo)))
+        .map((r) => r["g" + no].state);
+      const n = (st) => gs.filter((x) => x === st).length;
+      const bar = CARD_STATES.filter(([st]) => n(st)).map(([st, cls]) => `<span class="gc-seg ${cls} st-${st}" style="flex:${n(st)}" title="${esc(t("s." + st))}: ${n(st)}"></span>`).join("");
+      return `<section class="goalcard">
+        <span class="gc-no" aria-hidden="true">${no}</span>
+        <div class="gc-bar" aria-hidden="true">${bar}</div>
+        <h3><span class="hero-dot g${no}" aria-hidden="true"></span>${t("tab.ziel" + no)}</h3>
+        <ul class="gc-rows">${CARD_STATES.filter(([st]) => n(st)).map(([st, cls]) => `<li>${C.charts.light(cls, t("s." + st))}<b>${n(st)}</b></li>`).join("")}</ul>
+      </section>`;
+    };
+    return `<div class="goalcards">${[1, 2, 3].map(card).join("")}</div>`;
   }
 
   // ---------- Matrix ----------
@@ -165,7 +186,7 @@
   // ---------- Zeichnen ----------
   function renderEmpty(el) {
     const canGenerate = !!(C.generator && C.generator.generate);
-    el.innerHTML = `<div class="empty">
+    el.innerHTML = `${C.util.hero(t("ck.title"), t("ck.intro"))}<div class="empty">
       <h2>${t("ck.noData")}</h2>
       <p class="muted">${t("ck.noDataHint")}</p>
       <p class="actions">
@@ -192,8 +213,8 @@
     const missing = ["asylgeschaeft", "sprachstand", "erwerb", "foerderung", "finanz", "zielerreichung"].filter((id) => !C.state.loaded[id]);
 
     el.innerHTML = `
-      <div class="head-row">
-        <div><h2>${t("ck.title")}</h2><p class="muted">${t("ck.intro")}${C.state.source === "test" ? ` <span class="tag accent">${t("ck.testLoaded")}</span>` : ""}</p></div>
+      ${C.util.hero(t("ck.title"), `${t("ck.intro")}${C.state.source === "test" ? ` <span class="tag">${t("ck.testLoaded")}</span>` : ""}`)}
+      <div class="head-row toolbar">
         <div class="controls">
           <label>${t("c.cm")} <select id="ck-cm"><option value="">${t("ck.cmAll")}</option>${cms.map((c) => `<option ${ui.cm === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
           <label>${t("stichtag")} <input id="ck-date" type="date" value="${C.state.stichtag}"></label>
@@ -202,6 +223,7 @@
       </div>
       ${missing.length ? `<p class="tissue">${t("ck.missingTables")}: ${missing.map((id) => esc(C.TABLES.find((x) => x.id === id).name)).join(", ")}</p>` : ""}
       ${kpiTiles(k)}
+      ${goalCards(mrows)}
       ${callListSection(items)}
       ${matrixSection(mrows)}
       <section><h2>${t("ck.ov.title")}</h2>

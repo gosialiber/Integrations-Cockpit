@@ -129,7 +129,7 @@
   function render(el) {
     const { $ } = C.util;
     const L = C.state.loaded;
-    const head = `<h2>${t("mu.title")}</h2><p class="principle">${t("mu.principle")}</p>`;
+    const head = C.util.hero(t("mu.title"), t("mu.principle"));
     if (!L.klient) { el.innerHTML = `${head}<p class="placeholder">${t("needData")}</p>`; return; }
     const res = result();
     const missing = NEED[ui.goal].filter((id) => !L[id]);
@@ -138,8 +138,8 @@
     const goalBtn = (n) => `<button type="button" data-goal="${n}" class="${ui.goal === n ? "on" : ""}" aria-pressed="${ui.goal === n}">${t("tab.ziel" + n)}</button>`;
 
     el.innerHTML = `
-      <div class="head-row">
-        <div>${head}</div>
+      ${head}
+      <div class="head-row toolbar">
         <div class="controls">
           <div class="seg" role="group" aria-label="${t("mu.goal")}">${[1, 2, 3].map(goalBtn).join("")}</div>
           <label>${t("mu.measure")} <select id="mu-measure">${Object.keys(MEASURES).map((k) => `<option value="${k}" ${ui.measure === k ? "selected" : ""}>${esc(measureLabel(k))}</option>`).join("")}</select></label>

@@ -68,7 +68,7 @@
         ${k(c.risk, t("k.risk"), "red")}
         ${k(c.missed + c.late, t("k.missed"), "red")}
         ${k(c.notReported, t("k.notReported"), "accent")}
-        ${nQuality ? k(nQuality, t("q.label"), "accent") : ""}
+        ${nQuality ? k(nQuality, t("q.label"), "warn") : ""}
       </div>`;
     }
 
@@ -162,7 +162,7 @@
     function render(el) {
       const { $ } = C.util;
       const L = C.state.loaded;
-      const title = `<h2>${t(`z${cfg.no}.title`)}</h2>`;
+      const title = C.util.hero(t(`z${cfg.no}.title`), t(`z${cfg.no}.intro`), cfg.no);
       if (cfg.need.some((id) => !L[id])) {
         el.innerHTML = `${title}<p class="placeholder">${t("needData")}<br>${t(`z${cfg.no}.needTables`)}</p>`;
         return;
@@ -172,8 +172,8 @@
       const res = cache.res;
 
       el.innerHTML = `
-        <div class="head-row">
-          <div>${title}<p class="muted">${t(`z${cfg.no}.intro`)}</p></div>
+        ${title}
+        <div class="head-row toolbar">
           <div class="controls">
             <label>${t("stichtag")} <input id="${P}date" type="date" value="${C.state.stichtag}"></label>
             <label><input id="${P}closed" type="checkbox" ${ui.includeClosed ? "checked" : ""}> ${t("inclClosed")}</label>

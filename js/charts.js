@@ -18,12 +18,13 @@
     return `<svg class="bar" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${C.util.esc(label)}">${rects}</svg>`;
   }
 
-  // Ampel mit Form und Text (Farbe nie allein): grün = Kreis mit Haken, gelb = Ring, rot = Dreieck, grau = Strich.
+  // Status-Pille mit Symbol und Text (Farbe nie allein): grün = Haken, gelb = Pfeil, rot = «!», grau = Strich, warn (prüfen) = «?».
   const SHAPES = {
-    green: '<circle cx="7" cy="7" r="7"/><path class="tick" d="M3.8 7.3l2.2 2.2 4.2-4.6"/>',
-    yellow: '<circle cx="7" cy="7" r="5.5"/>',
-    red: '<path d="M7 .8l6.6 12.2H.4z"/>',
-    grey: '<rect x="1.5" y="5.8" width="11" height="2.4" rx="1.2"/>',
+    green: '<path d="M3 7.4l2.6 2.6L11 4.4"/>',
+    yellow: '<path d="M2.5 7h8.5M7.8 3.6 11.2 7l-3.4 3.4"/>',
+    red: '<path d="M7 2.5v5.2"/><circle class="dot" cx="7" cy="11" r=".6"/>',
+    grey: '<path d="M3 7h8"/>',
+    warn: '<path d="M4.8 5a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4"/><circle class="dot" cx="7" cy="11.4" r=".6"/>',
   };
   const light = (cls, text) => `<span class="light ${cls}"><svg class="shape" viewBox="0 0 14 14" aria-hidden="true">${SHAPES[cls] || SHAPES.grey}</svg>${C.util.esc(text)}</span>`;
 

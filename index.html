@@ -9,22 +9,32 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <header class="appbar">
-    <div class="appbar-inner top">
-      <div class="brand">
-        <span class="logo" aria-hidden="true">IC</span>
-        <div><h1>Integrations-Cockpit</h1><div id="subtitle" class="sub"></div></div>
-      </div>
-      <span id="privacy" class="lockbadge"></span>
-      <div id="lang" class="lang" role="group" aria-label="Sprache / Language">
-        <button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button>
-      </div>
+  <!-- Seitenleiste: Logo, Hauptmenü (Reiter), Hinweis Testdaten -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">IC</span>
+      <div><h1>Integrations-Cockpit</h1><div class="brand-tag">BERN · PROTOTYP</div></div>
     </div>
-  </header>
-  <!-- Hauptmenü: eigene, volle Breite unter der Kopfleiste -->
-  <div class="tabbar"><nav id="tabs" class="appbar-inner tabs" role="tablist"></nav></div>
+    <nav id="tabs" class="side-nav" aria-label="Hauptmenü"></nav>
+    <div class="side-foot">
+      <span class="demo-pill"><i aria-hidden="true"></i>Demo · synthetische Daten</span>
+      <span id="export-date" class="side-date"></span>
+    </div>
+  </aside>
 
-  <main id="view"></main>
+  <div class="shell">
+    <!-- Kopfleiste über dem Inhalt: Stichtag, Sprache, Datenschutz -->
+    <header class="topbar">
+      <span id="stichtag-pill" class="datepill"></span>
+      <div class="topbar-right">
+        <div id="lang" class="lang" role="group" aria-label="Sprache / Language">
+          <button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button>
+        </div>
+        <span id="privacy" class="lockbadge"></span>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
 
   <script src="lib/xlsx.full.min.js"></script>
   <script src="js/i18n.js"></script>
